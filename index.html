@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para a minha Brutinha 💖</title>
+<style>
+  /* ====== ✏️ CONFIGURAÇÕES: troque aqui o que quiser ====== */
+  /* (o número do WhatsApp e os textos ficam na parte de código lá embaixo) */
+  :root{
+    --rosa:#ff4d8d; --rosa-claro:#ffb3d1; --roxo:#7b2cff; --texto:#fff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;overflow:hidden;background:#05000f;color:var(--texto);
+    font-family:"Georgia","Times New Roman",serif}
+  #galaxia{position:fixed;inset:0;z-index:0}
+  .tela{position:fixed;inset:0;z-index:2;display:none;align-items:center;justify-content:center;padding:16px}
+  .tela.ativa{display:flex}
+  .caixa{
+    width:100%;max-width:520px;max-height:92vh;overflow:auto;
+    background:rgba(15,0,35,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border:1px solid rgba(255,140,200,.35);border-radius:22px;padding:28px 24px;
+    box-shadow:0 0 50px rgba(255,60,150,.25), inset 0 0 30px rgba(123,44,255,.15);
+    animation:aparece 1s ease both;
+  }
+  @keyframes aparece{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:none}}
+  h1{font-size:1.9rem;text-align:center;margin-bottom:6px;
+    background:linear-gradient(90deg,#ff9ac8,#ff4d8d,#b78cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{text-align:center;color:var(--rosa-claro);font-size:.95rem;margin-bottom:20px;font-style:italic}
+  input{
+    width:100%;padding:14px 16px;margin-bottom:12px;border-radius:14px;
+    border:1px solid rgba(255,140,200,.4);background:rgba(255,255,255,.08);
+    color:#fff;font-size:1rem;outline:none;font-family:inherit}
+  input::placeholder{color:#d9b3c9}
+  input:focus{border-color:var(--rosa);box-shadow:0 0 12px rgba(255,77,141,.5)}
+  button{font-family:inherit;cursor:pointer}
+  .btn{
+    width:100%;padding:14px;border:none;border-radius:14px;font-size:1.05rem;color:#fff;
+    background:linear-gradient(90deg,var(--rosa),var(--roxo));
+    box-shadow:0 6px 22px rgba(255,77,141,.4);transition:transform .2s}
+  .btn:hover{transform:scale(1.03)}
+  #erro{color:#ff8aa8;text-align:center;min-height:22px;font-size:.9rem;margin-top:8px}
+  .abas{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap;justify-content:center}
+  .aba{
+    padding:8px 14px;border-radius:999px;border:1px solid rgba(255,140,200,.4);
+    background:transparent;color:var(--rosa-claro);font-size:.88rem;transition:.25s}
+  .aba.ativa{background:linear-gradient(90deg,var(--rosa),var(--roxo));color:#fff;border-color:transparent}
+  .painel{display:none;animation:aparece .8s ease both}
+  .painel.ativo{display:block}
+  .painel h2{font-size:1.4rem;text-align:center;margin-bottom:12px;color:#ffd0e4}
+  .painel p{line-height:1.75;font-size:1.02rem;margin-bottom:12px;color:#fbe6f1;text-align:justify}
+  .assinatura{text-align:right;font-style:italic;color:var(--rosa-claro);margin-top:10px}
+  .proximo{margin-top:14px}
+  .pergunta{font-size:1.6rem;text-align:center;margin:10px 0 22px;line-height:1.4;color:#fff}
+  .botoes{display:flex;gap:14px;justify-content:center;align-items:center;min-height:70px;flex-wrap:wrap}
+  #sim{padding:14px 34px;font-size:1.2rem;border:none;border-radius:14px;color:#fff;
+    background:linear-gradient(90deg,#ff3d7f,#ff7ab0);box-shadow:0 0 26px rgba(255,61,127,.7);
+    animation:pulsa 1.4s infinite}
+  @keyframes pulsa{50%{transform:scale(1.07)}}
+  #nao{padding:12px 26px;font-size:1rem;border:1px solid #888;border-radius:14px;
+    background:#333;color:#ddd;z-index:50;transition:left .25s ease,top .25s ease}
+  .coracao{position:fixed;z-index:1;pointer-events:none;animation:sobe linear forwards;opacity:.8}
+  @keyframes sobe{to{transform:translateY(-110vh) rotate(40deg);opacity:0}}
+  #btnMusica{position:fixed;top:14px;right:14px;z-index:60;width:46px;height:46px;border-radius:50%;
+    border:1px solid rgba(255,140,200,.5);background:rgba(15,0,35,.6);color:#fff;font-size:1.2rem;
+    backdrop-filter:blur(6px);display:none}
+  .rodape{position:fixed;bottom:8px;width:100%;text-align:center;font-size:.75rem;color:#a67;z-index:3;pointer-events:none}
+</style>
+</head>
+<body>
+
+<canvas id="galaxia"></canvas>
+
+<!-- ============ TELA DE LOGIN ============ -->
+<section id="login" class="tela ativa">
+  <div class="caixa">
+    <h1>💖 Só para você 💖</h1>
+    <p class="sub">Este cantinho foi feito com todo amor do mundo.<br>Digite seu login e sua senha.</p>
+    <input id="usuario" type="text" placeholder="Login" autocomplete="off">
+    <input id="senha" type="password" placeholder="Senha" autocomplete="off">
+    <button class="btn" id="entrar">Entrar 🚀</button>
+    <div id="erro"></div>
+  </div>
+</section>
+
+<!-- ============ TELA DAS CARTAS ============ -->
+<section id="cartas" class="tela">
+  <div class="caixa">
+    <div class="abas" id="abas"></div>
+    <div id="paineis"></div>
+  </div>
+</section>
+
+<!-- 🎵 MÚSICA: coloque um arquivo chamado musica.mp3 na mesma pasta do index.html -->
+<audio id="musica" src="musica.mp3" loop preload="auto"></audio>
+<button id="btnMusica" title="Música">🔊</button>
+
+<div class="rodape">Feito com amor 💗</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* =====================================================
+   ✏️ PARTE QUE VOCÊ PRECISA EDITAR (é só trocar os textos)
+   ===================================================== */
+const CONFIG = {
+  login: "Brutinha",
+  senha: "Grossa",
+
+  // WhatsApp com código do país + DDD + número, SÓ NÚMEROS. Ex: Brasil, SP: 5511999999999
+  whatsapp: "5511999999999",
+
+  mensagemSim: "Meu amor, EU ACEITO! 💍❤️ Quero passar o resto da minha vida com você!",
+
+  nomeDele: "Seu amor" // assine aqui do seu jeito (ex: "Rafael")
+};
+
+const ABAS = [
+  {
+    titulo: "💌 Nossa história",
+    texto: [
+      "Eu ainda lembro de como tudo começou. Eu não sabia que a minha vida ia mudar para sempre, mas bastou você aparecer para o meu mundo ficar mais colorido.",
+      "Antes de você, eu vivia os dias. Depois de você, eu passei a sentir cada um deles. Cada risada sua virou a minha música preferida, e cada abraço seu virou o meu lugar favorito no mundo.",
+      "Obrigado por ter entrado na minha vida e por nunca ter ido embora, mesmo nos dias em que eu não merecia tanto amor."
+    ]
+  },
+  {
+    titulo: "🌌 O que eu sinto",
+    texto: [
+      "Dizem que o universo tem bilhões de galáxias. Eu poderia viajar por todas elas e, ainda assim, a mais linda de todas estaria aqui, nos seus olhos.",
+      "Você é o meu pensamento quando eu acordo e a minha paz quando eu vou dormir. Você é a minha casa, mesmo quando estamos longe um do outro.",
+      "Não existe palavra que consiga explicar o tamanho do que eu sinto. Se o meu amor por você fosse um céu, ele não teria fim."
+    ]
+  },
+  {
+    titulo: "🤍 Obrigado",
+    texto: [
+      "Obrigado por cuidar de mim quando eu estava cansado. Obrigado por acreditar em mim quando nem eu acreditava. Obrigado por ficar.",
+      "Você me ensinou o que é amar de verdade: é escolher a mesma pessoa todos os dias, nos dias bons e nos difíceis. E eu escolho você, sempre.",
+      "Se um dia eu esquecer de falar, saiba: você é a melhor coisa que já aconteceu comigo."
+    ]
+  },
+  {
+    titulo: "✨ Minhas promessas",
+    texto: [
+      "Prometo segurar a sua mão quando o mundo ficar pesado.",
+      "Prometo te respeitar, te ouvir, te apoiar e vibrar com cada conquista sua, por menor que ela pareça.",
+      "Prometo que, mesmo quando brigarmos, eu vou lembrar que somos um time e que o nosso amor vale mais que qualquer discussão.",
+      "Prometo te amar hoje, amanhã e em todas as vidas que eu tiver."
+    ],
+    assinatura: true
+  },
+  {
+    titulo: "💍 Uma pergunta",
+    pergunta: true
+  }
+];
+
+/* =====================================================
+   🚫 DAQUI PARA BAIXO NÃO PRECISA MEXER
+   ===================================================== */
+
+/* ---------- Galáxia 3D ---------- */
+const canvas = document.getElementById("galaxia");
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(60, 1, 0.1, 200);
+camera.position.set(0, 7, 15);
+camera.lookAt(0,0,0);
+
+function resize(){
+  renderer.setSize(innerWidth, innerHeight);
+  camera.aspect = innerWidth/innerHeight;
+  camera.updateProjectionMatrix();
+}
+addEventListener("resize", resize); resize();
+
+const grupo = new THREE.Group();
+scene.add(grupo);
+
+// espiral da galáxia
+(function criarGalaxia(){
+  const N = 45000, bracos = 4, raio = 11, giro = 1.6, aleat = 0.45;
+  const pos = new Float32Array(N*3), cor = new Float32Array(N*3);
+  const interno = new THREE.Color("#ff4d8d"), externo = new THREE.Color("#6a3cff");
+  for(let i=0;i<N;i++){
+    const r = Math.pow(Math.random(),1.4)*raio;
+    const ang = ((i%bracos)/bracos)*Math.PI*2 + r*giro*0.35;
+    const rnd = () => Math.pow(Math.random(),2.2)*(Math.random()<.5?1:-1)*aleat*r*0.35;
+    pos[i*3]   = Math.cos(ang)*r + rnd();
+    pos[i*3+1] = rnd()*0.5;
+    pos[i*3+2] = Math.sin(ang)*r + rnd();
+    const c = interno.clone().lerp(externo, r/raio);
+    cor[i*3]=c.r; cor[i*3+1]=c.g; cor[i*3+2]=c.b;
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(pos,3));
+  g.setAttribute("color", new THREE.BufferAttribute(cor,3));
+  const m = new THREE.PointsMaterial({size:0.055,vertexColors:true,transparent:true,
+    depthWrite:false,blending:THREE.AdditiveBlending});
+  grupo.add(new THREE.Points(g,m));
+})();
+
+// coração de partículas no centro
+let coracao;
+(function criarCoracao(){
+  const N = 6000, pos = new Float32Array(N*3);
+  for(let i=0;i<N;i++){
+    const t = Math.random()*Math.PI*2;
+    const x = 16*Math.pow(Math.sin(t),3);
+    const y = 13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
+    const f = Math.pow(Math.random(),0.6); // preenche por dentro
+    pos[i*3]   = x*0.085*f + (Math.random()-.5)*0.08;
+    pos[i*3+1] = y*0.085*f + 1.4 + (Math.random()-.5)*0.08;
+    pos[i*3+2] = (Math.random()-.5)*0.7*(1-f*0.5);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(pos,3));
+  const m = new THREE.PointsMaterial({size:0.06,color:0xff2d75,transparent:true,opacity:.95,
+    depthWrite:false,blending:THREE.AdditiveBlending});
+  coracao = new THREE.Points(g,m);
+  scene.add(coracao);
+})();
+
+// estrelinhas ao fundo
+(function criarEstrelas(){
+  const N=2500, pos=new Float32Array(N*3);
+  for(let i=0;i<N;i++){
+    const r=40+Math.random()*60, a=Math.random()*Math.PI*2, b=Math.acos(2*Math.random()-1);
+    pos[i*3]=r*Math.sin(b)*Math.cos(a); pos[i*3+1]=r*Math.cos(b); pos[i*3+2]=r*Math.sin(b)*Math.sin(a);
+  }
+  const g=new THREE.BufferGeometry(); g.setAttribute("position",new THREE.BufferAttribute(pos,3));
+  scene.add(new THREE.Points(g,new THREE.PointsMaterial({size:0.18,color:0xffffff,transparent:true,opacity:.7,depthWrite:false})));
+})();
+
+// mouse / dedo mexe a câmera
+let mx=0,my=0;
+addEventListener("pointermove", e=>{ mx=(e.clientX/innerWidth-.5); my=(e.clientY/innerHeight-.5); });
+
+const relogio = new THREE.Clock();
+function animar(){
+  const t = relogio.getElapsedTime();
+  grupo.rotation.y = t*0.06;
+  coracao.rotation.y = Math.sin(t*0.5)*0.4;
+  const batida = 1 + Math.pow(Math.sin(t*2.2),8)*0.12; // batidinha de coração
+  coracao.scale.setScalar(batida);
+  camera.position.x += (mx*6 - camera.position.x)*0.03;
+  camera.position.y += (7 + my*-4 - camera.position.y)*0.03;
+  camera.lookAt(0,0.5,0);
+  renderer.render(scene,camera);
+  requestAnimationFrame(animar);
+}
+animar();
+
+/* ---------- Corações subindo ---------- */
+setInterval(()=>{
+  const c = document.createElement("div");
+  c.className="coracao";
+  c.textContent = ["💖","💗","💕","✨","💘"][Math.floor(Math.random()*5)];
+  c.style.left = Math.random()*100+"vw";
+  c.style.bottom = "-30px";
+  c.style.fontSize = (14+Math.random()*22)+"px";
+  c.style.animationDuration = (6+Math.random()*6)+"s";
+  document.body.appendChild(c);
+  setTimeout(()=>c.remove(),12500);
+},700);
+
+/* ---------- Login ---------- */
+const $ = id => document.getElementById(id);
+function tentarLogin(){
+  const u = $("usuario").value.trim(), s = $("senha").value.trim();
+  if(u.toLowerCase()===CONFIG.login.toLowerCase() && s.toLowerCase()===CONFIG.senha.toLowerCase()){
+    $("login").classList.remove("ativa");
+    $("cartas").classList.add("ativa");
+    tocarMusica();
+  }else{
+    $("erro").textContent = "Hmm... login ou senha errados 🥺 Tenta de novo, meu amor.";
+  }
+}
+$("entrar").onclick = tentarLogin;
+["usuario","senha"].forEach(id=>$(id).addEventListener("keydown",e=>{if(e.key==="Enter")tentarLogin()}));
+
+/* ---------- Música ---------- */
+const audio = $("musica"), btnM = $("btnMusica");
+audio.volume = 0.6;
+function tocarMusica(){
+  audio.play().then(()=>{ btnM.style.display="block"; btnM.textContent="🔊"; })
+             .catch(()=>{}); // se não tiver o arquivo, simplesmente fica sem música
+}
+btnM.onclick = ()=>{
+  if(audio.paused){ audio.play(); btnM.textContent="🔊"; }
+  else{ audio.pause(); btnM.textContent="🔇"; }
+};
+
+/* ---------- Abas ---------- */
+function montarAbas(){
+  ABAS.forEach((a,i)=>{
+    const b=document.createElement("button");
+    b.className="aba"+(i===0?" ativa":""); b.textContent=a.titulo; b.onclick=()=>abrir(i);
+    $("abas").appendChild(b);
+
+    const p=document.createElement("div"); p.className="painel"+(i===0?" ativo":""); p.id="p"+i;
+    if(a.pergunta){
+      p.innerHTML = `
+        <h2>Antes de terminar...</h2>
+        <p class="pergunta">Você quer passar o resto da sua vida comigo? 💍</p>
+        <div class="botoes">
+          <button id="sim">SIM ❤️</button>
+          <button id="nao">Não 😢</button>
+        </div>`;
+    }else{
+      p.innerHTML = `<h2>${a.titulo}</h2>` + a.texto.map(t=>`<p>${t}</p>`).join("")
+        + (a.assinatura?`<div class="assinatura">Com todo o meu amor,<br>${CONFIG.nomeDele} 💗</div>`:"")
+        + `<button class="btn proximo" onclick="abrir(${i+1})">Continuar 💕</button>`;
+    }
+    $("paineis").appendChild(p);
+  });
+
+  // botão SIM → WhatsApp
+  $("sim").onclick = ()=>{
+    const url = "https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(CONFIG.mensagemSim);
+    window.location.href = url;
+  };
+
+  // botão NÃO foge
+  const nao=$("nao"); let escapes=0;
+  function fugir(e){
+    e.preventDefault();
+    escapes++;
+    nao.style.position="fixed";
+    const w=nao.offsetWidth,h=nao.offsetHeight;
+    nao.style.left = Math.random()*(innerWidth-w-20)+10+"px";
+    nao.style.top  = Math.random()*(innerHeight-h-20)+10+"px";
+    const sim=$("sim"); sim.style.fontSize=Math.min(1.2+escapes*0.12,2.4)+"rem"; // SIM vai crescendo
+  }
+  nao.addEventListener("mouseover",fugir);
+  nao.addEventListener("touchstart",fugir,{passive:false});
+  nao.addEventListener("pointerdown",fugir);
+  nao.addEventListener("click",fugir);
+}
+function abrir(i){
+  document.querySelectorAll(".aba").forEach((b,k)=>b.classList.toggle("ativa",k===i));
+  document.querySelectorAll(".painel").forEach((p,k)=>p.classList.toggle("ativo",k===i));
+  $("cartas").querySelector(".caixa").scrollTop=0;
+}
+montarAbas();
+</script>
+</body>
+</html>
