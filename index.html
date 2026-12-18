@@ -107,7 +107,7 @@ const CONFIG = {
   senha: "Grossa",
 
   // WhatsApp com código do país + DDD + número, SÓ NÚMEROS. Ex: Brasil, SP: 5511999999999
-  whatsapp: "5511999999999",
+  whatsapp: "5511960940800",
 
   mensagemSim: "Meu amor, EU ACEITO! 💍❤️ Quero passar o resto da minha vida com você!",
 
@@ -284,12 +284,15 @@ $("entrar").onclick = tentarLogin;
 const audio = $("musica"), btnM = $("btnMusica");
 audio.volume = 0.6;
 function tocarMusica(){
-  audio.play().then(()=>{ btnM.style.display="block"; btnM.textContent="🔊"; })
-             .catch(()=>{}); // se não tiver o arquivo, simplesmente fica sem música
+  btnM.style.display = "block"; // o botão sempre aparece depois do login
+  audio.play().then(()=>{ btnM.textContent="🔊"; })
+              .catch(()=>{ btnM.textContent="🔇"; });
 }
 btnM.onclick = ()=>{
-  if(audio.paused){ audio.play(); btnM.textContent="🔊"; }
-  else{ audio.pause(); btnM.textContent="🔇"; }
+  if(audio.paused){
+    audio.play().then(()=>{ btnM.textContent="🔊"; })
+                .catch(()=>{ alert("Não achei a música 🎵 Coloque o arquivo musica.mp3 na mesma pasta do index.html."); });
+  }else{ audio.pause(); btnM.textContent="🔇"; }
 };
 
 /* ---------- Abas ---------- */
